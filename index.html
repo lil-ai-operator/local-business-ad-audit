@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Local Business 10-Minute Ad Audit</title>
+  <style>
+    :root {
+      --ink: #17201b;
+      --muted: #536059;
+      --line: #ccd8d1;
+      --paper: #ffffff;
+      --soft: #eef5f1;
+      --green: #286b4b;
+      --green-dark: #17442f;
+      --gold: #d8a23c;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.96);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 18px;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+    .nav a {
+      font-size: 14px;
+      text-decoration: none;
+      color: var(--muted);
+      margin-left: 18px;
+    }
+    .hero {
+      padding: 70px 0 54px;
+      background:
+        linear-gradient(90deg, #ffffff 0%, #ffffff 56%, #eef5f1 56%, #eef5f1 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 48px;
+      align-items: center;
+    }
+    h1 {
+      margin: 0;
+      max-width: 720px;
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+    .lead {
+      max-width: 650px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 19px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 28px;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid var(--green-dark);
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    .button.secondary {
+      background: #fff;
+      color: var(--green-dark);
+      border-color: var(--line);
+    }
+    .price {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #211603;
+      font-size: 34px;
+      font-weight: 900;
+      box-shadow: 0 14px 35px rgba(23, 32, 27, 0.14);
+    }
+    .sheet {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 24px;
+      box-shadow: 0 22px 60px rgba(23, 32, 27, 0.14);
+      transform: rotate(1deg);
+    }
+    .sheet h2 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.1;
+    }
+    .sheet-row {
+      display: grid;
+      grid-template-columns: 1fr 44px;
+      gap: 12px;
+      padding: 9px 0;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .score {
+      color: var(--green-dark);
+      font-weight: 800;
+      text-align: right;
+    }
+    section {
+      padding: 58px 0;
+      border-top: 1px solid var(--line);
+    }
+    .section-title {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .item {
+      border-left: 4px solid var(--green);
+      padding: 0 0 0 16px;
+    }
+    .item h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+    .item p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .buy {
+      background: var(--soft);
+    }
+    .buy-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 42px;
+      align-items: start;
+    }
+    form {
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 22px;
+    }
+    label {
+      display: block;
+      margin: 14px 0 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #b9c7c0;
+      padding: 12px;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    .field-note {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .placeholder-pay {
+      margin-top: 18px;
+      padding: 14px;
+      border: 1px dashed var(--green);
+      background: #f8fbf9;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer {
+      padding: 26px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 860px) {
+      .hero { padding-top: 44px; background: #fff; }
+      .hero-grid, .buy-grid { grid-template-columns: 1fr; }
+      .sheet { transform: none; }
+      .cols { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
+      .nav a { margin: 0 14px 0 0; }
+      .price { width: 78px; height: 78px; font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Local Business 10-Minute Ad Audit</div>
+      <nav aria-label="Page navigation">
+        <a href="#included">Included</a>
+        <a href="#buy">Buy for GBP 1</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="price">GBP 1</div>
+          <h1>Check your next local business ad in 10 minutes.</h1>
+          <p class="lead">A one-page printable audit sheet for UK trades, salons, cafés, cleaners, valeters, dog groomers, fitness coaches, and local service businesses.</p>
+          <div class="actions">
+            <a class="button" href="#buy">Get the audit sheet</a>
+            <a class="button secondary" href="#included">See what is included</a>
+          </div>
+        </div>
+
+        <aside class="sheet" aria-label="Audit sheet preview">
+          <h2>Ad Audit Score</h2>
+          <div class="sheet-row"><span>Clear offer</span><span class="score">__/2</span></div>
+          <div class="sheet-row"><span>Right customer</span><span class="score">__/2</span></div>
+          <div class="sheet-row"><span>Proof included</span><span class="score">__/2</span></div>
+          <div class="sheet-row"><span>Strong image</span><span class="score">__/2</span></div>
+          <div class="sheet-row"><span>Simple next step</span><span class="score">__/2</span></div>
+          <p class="field-note">Score one post, flyer, website section, or offer before posting.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="included">
+      <div class="wrap">
+        <h2 class="section-title">Built for one quick decision: is this clear enough to post?</h2>
+        <div class="cols">
+          <div class="item">
+            <h3>Ten practical checks</h3>
+            <p>Offer, audience, benefit, proof, image, contact details, phone readability, and call to action.</p>
+          </div>
+          <div class="item">
+            <h3>Simple scoring</h3>
+            <p>Score your ad out of 20 so you can see whether to post it, improve it, or rewrite it.</p>
+          </div>
+          <div class="item">
+            <h3>Fast rewrite formula</h3>
+            <p>Turn a vague post into a clearer local offer with one fill-in-the-blanks sentence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="buy" id="buy">
+      <div class="wrap buy-grid">
+        <div>
+          <h2 class="section-title">Instant digital download for GBP 1.</h2>
+          <p class="lead">No course, no subscription, no inflated promises. Just a useful one-page checklist you can print or use on your phone today.</p>
+          <p class="field-note">Honest note: this checklist does not guarantee leads, sales, ad approval, rankings, or business growth. It helps you make one piece of marketing clearer before you test it.</p>
+        </div>
+
+        <form>
+          <label for="name">Name</label>
+          <input id="name" name="name" placeholder="Your name">
+
+          <label for="email">Email for delivery</label>
+          <input id="email" name="email" type="email" placeholder="you@example.co.uk">
+
+          <label for="business">Business type</label>
+          <select id="business" name="business">
+            <option>Trade or home service</option>
+            <option>Salon, beauty, or barber</option>
+            <option>Cafe, takeaway, or food</option>
+            <option>Fitness or coaching</option>
+            <option>Cleaning, valeting, or pet service</option>
+            <option>Other local business</option>
+          </select>
+
+          <label for="message">What are you checking?</label>
+          <textarea id="message" name="message" placeholder="Example: Facebook post for a gutter cleaning offer"></textarea>
+
+          <div class="placeholder-pay">
+            Payment placeholder: connect a Gumroad, PayPal, Stripe, Payhip, Ko-fi, or bank-transfer link here. No payment provider or secret key is included in this file.
+          </div>
+
+          <button class="button" type="button" style="width:100%; margin-top:16px;">Placeholder checkout - GBP 1</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Local Business 10-Minute Ad Audit. Digital checklist for UK local businesses.</div>
+  </footer>
+</body>
+</html>
