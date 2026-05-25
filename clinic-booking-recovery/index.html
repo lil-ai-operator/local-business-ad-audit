@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Enquiry Leak Snapshot | Dynmo</title>
+  <meta name="description" content="A GBP 19 enquiry reply check for aesthetic clinics losing warm Instagram, WhatsApp, SMS, or email enquiries.">
+  <style>
+    :root {
+      --ink: #18211f;
+      --muted: #5f6966;
+      --line: #d9e2df;
+      --paper: #ffffff;
+      --soft: #f3f7f5;
+      --mint: #dceee7;
+      --green: #245d49;
+      --green-dark: #15382d;
+      --coral: #d96f55;
+      --gold: #dba94f;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.5;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 58px 0 46px;
+      background: linear-gradient(90deg, #fff 0%, #fff 58%, var(--soft) 58%, var(--soft) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      gap: 46px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      color: var(--green-dark);
+      background: #fff;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 18px 0 0;
+      font-size: clamp(38px, 6vw, 72px);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 680px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 19px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid var(--green-dark);
+      background: var(--green);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .button.secondary {
+      background: #fff;
+      color: var(--green-dark);
+      border-color: var(--line);
+    }
+
+    .price {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 94px;
+      height: 94px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #1c1406;
+      font-size: 34px;
+      font-weight: 900;
+      box-shadow: 0 14px 32px rgba(24, 33, 31, 0.16);
+    }
+
+    .phone {
+      border: 1px solid #cbd8d3;
+      background: #fff;
+      box-shadow: 0 24px 50px rgba(24, 33, 31, 0.14);
+      padding: 18px;
+    }
+
+    .phone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      font-weight: 900;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    .thread {
+      display: grid;
+      gap: 12px;
+      padding: 18px 0 0;
+    }
+
+    .bubble {
+      max-width: 88%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background: var(--soft);
+      font-size: 14px;
+    }
+
+    .bubble.clinic {
+      margin-left: auto;
+      background: var(--mint);
+      border-color: #bfd8cf;
+    }
+
+    .leak-note {
+      margin-top: 16px;
+      padding: 14px;
+      border-left: 4px solid var(--coral);
+      background: #fff7f4;
+      font-size: 14px;
+      color: #5c2e24;
+    }
+
+    section {
+      padding: 58px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 26px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-head p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 22px;
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .card p,
+    .card li {
+      color: var(--muted);
+    }
+
+    .card p {
+      margin: 0;
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 19px;
+    }
+
+    .offer-band {
+      background: var(--green-dark);
+      color: #fff;
+    }
+
+    .offer-band .section-head p,
+    .offer-band .card p,
+    .offer-band .card li {
+      color: #d9e8e3;
+    }
+
+    .offer-band .card {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      counter-reset: steps;
+    }
+
+    .step {
+      border: 1px solid var(--line);
+      padding: 18px;
+      min-height: 146px;
+      background: #fff;
+      position: relative;
+    }
+
+    .step::before {
+      counter-increment: steps;
+      content: counter(steps);
+      display: inline-flex;
+      width: 30px;
+      height: 30px;
+      align-items: center;
+      justify-content: center;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .step strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta {
+      background: var(--soft);
+    }
+
+    .cta-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 24px;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 28px;
+    }
+
+    .cta-box h2 {
+      font-size: clamp(28px, 4vw, 48px);
+    }
+
+    .note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        background: #fff;
+      }
+
+      .hero-grid,
+      .grid-3,
+      .steps,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .phone {
+        max-width: 440px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .wrap {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .hero,
+      section {
+        padding: 42px 0;
+      }
+
+      .actions {
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .price {
+        width: 78px;
+        height: 78px;
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">Dynmo Clinic Reply Recovery</div>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#offer">Offer</a>
+        <a href="#how">How it works</a>
+        <a href="#start">Start</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">For UK aesthetic clinics</span>
+          <h1>Stop warm treatment enquiries going cold in the inbox.</h1>
+          <p class="lead">Get a GBP 19 Clinic Enquiry Leak Snapshot: one weak Instagram, WhatsApp, SMS, or email enquiry flow reviewed and turned into clearer booking-ready replies your clinic can approve before use.</p>
+          <div class="actions">
+            <a class="button" href="mailto:hello.dynmo@gmail.com?subject=Clinic%20Enquiry%20Leak%20Snapshot&body=Hi%20Wayne%2C%0A%0AI%20want%20the%20GBP%2019%20Clinic%20Enquiry%20Leak%20Snapshot.%0A%0AClinic%20name%3A%0AWebsite%20or%20Instagram%3A%0ACommon%20enquiry%20example%3A%0ABooking%20link%20or%20preferred%20next%20step%3A%0ATone%20preference%3A%0A%0AThanks%2C">Start the £19 snapshot</a>
+            <a class="button secondary" href="#offer">See what you get</a>
+            <span class="price">£19</span>
+          </div>
+        </div>
+
+        <div class="phone" aria-label="Example enquiry flow">
+          <div class="phone-top">
+            <span>Clinic DM review</span>
+            <span class="status-dot" aria-hidden="true"></span>
+          </div>
+          <div class="thread">
+            <div class="bubble">Hi, how much is lip filler?</div>
+            <div class="bubble clinic">Hi, prices start from £X. Let us know if you want to book.</div>
+            <div class="bubble">Thanks, I’ll think about it.</div>
+          </div>
+          <div class="leak-note"><strong>Leak spotted:</strong> the reply gives price but no safe next step, no consultation cue, and no follow-up path.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>The leak is usually in the reply, not the treatment.</h2>
+          <p>Many warm enquiries stall because the answer is too vague, too price-first, or does not guide the client toward a consultation or booking step.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <strong>Slow or thin replies</strong>
+            <p>The client asks a real question, gets a minimal answer, then quietly disappears.</p>
+          </div>
+          <div class="card">
+            <strong>Price-only answers</strong>
+            <p>The reply gives a number but leaves suitability, trust, timing, and the next action unclear.</p>
+          </div>
+          <div class="card">
+            <strong>No follow-up route</strong>
+            <p>Interested clients go quiet and nobody has approved wording ready to bring them back.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="offer-band" id="offer">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>What the £19 snapshot includes</h2>
+          <p>A small, practical check on one enquiry flow. No medical claims, no pressure copy, no fake urgency.</p>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <strong>Leak note</strong>
+            <ul>
+              <li>Where the enquiry currently stalls</li>
+              <li>What the reply needs to clarify</li>
+              <li>One safer booking direction</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>Reply improvements</strong>
+            <ul>
+              <li>3 stronger first replies</li>
+              <li>3 follow-up messages</li>
+              <li>1 booking nudge</li>
+            </ul>
+          </div>
+          <div class="card">
+            <strong>Clinic-safe boundaries</strong>
+            <ul>
+              <li>No treatment guarantees</li>
+              <li>No diagnosis or medical advice</li>
+              <li>Clinic approval before use</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Simple process</h2>
+          <p>Built for busy clinics that want useful wording, not a giant marketing project.</p>
+        </div>
+        <div class="steps">
+          <div class="step">
+            <strong>Send one enquiry</strong>
+            <p>Use a real common question or a safe anonymised example.</p>
+          </div>
+          <div class="step">
+            <strong>We find the leak</strong>
+            <p>We identify where trust, clarity, or the next action drops off.</p>
+          </div>
+          <div class="step">
+            <strong>You get reply options</strong>
+            <p>Receive ready-to-review wording for DMs, WhatsApp, SMS, or email.</p>
+          </div>
+          <div class="step">
+            <strong>Approve before use</strong>
+            <p>Your clinic keeps control of clinical, pricing, aftercare, and compliance wording.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="start">
+      <div class="wrap">
+        <div class="cta-box">
+          <div>
+            <h2>Send one enquiry flow. Get the leak fixed.</h2>
+            <p class="lead">Start with the £19 snapshot. If the wording helps, the next pack is a £49 reusable Booking Recovery Reply Pack for common treatment enquiries and follow-ups.</p>
+            <p class="note">Marketing and customer-service support only. Your clinic must review and approve all wording before use.</p>
+          </div>
+          <a class="button" href="mailto:hello.dynmo@gmail.com?subject=Clinic%20Enquiry%20Leak%20Snapshot&body=Hi%20Wayne%2C%0A%0AI%20want%20the%20GBP%2019%20Clinic%20Enquiry%20Leak%20Snapshot.%0A%0AClinic%20name%3A%0AWebsite%20or%20Instagram%3A%0ACommon%20enquiry%20example%3A%0ABooking%20link%20or%20preferred%20next%20step%3A%0ATone%20preference%3A%0A%0AThanks%2C">Email to start</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">Dynmo Clinic Reply Recovery. No medical claims. No treatment promises. Clinic approval required before use.</div>
+  </footer>
+</body>
+</html>
